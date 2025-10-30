@@ -1,4 +1,8 @@
 {
   "name": "tarottarot",
-  "displayName": "tarottarot"
+  "displayName": "tarottarot",
+  "plugins": [
+    "@react-native-firebase/app",
+    "./plugins/withUseModularHeaders.js"
+  ]
 }

@@ -1,44 +1,82 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React, { useState } from 'react';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  SafeAreaView,
+  View,
+  Text,
+  Button,
+  StyleSheet
+} from 'react-native';
+import UserScreen from './src/screens/UserScreen';
+import ControllerScreen from './src/screens/ControllerScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const App = () => {
+  const [appMode, setAppMode] = useState('launcher'); // 'launcher', 'user', 'controller'
+
+  const renderContent = () => {
+    switch (appMode) {
+      case 'user':
+        return <UserScreen />;
+      case 'controller':
+        return <ControllerScreen />;
+      default:
+        return (
+          <View style={styles.launcherContainer}>
+            <Text style={styles.title}>앱 선택</Text>
+            <View style={styles.buttonContainer}>
+              <Button
+                title="사용자 앱 실행"
+                onPress={() => setAppMode('user')}
+              />
+            </View>
+            <View style={styles.buttonContainer}>
+              <Button
+                title="조종사 앱 실행"
+                onPress={() => setAppMode('controller')}
+              />
+            </View>
+          </View>
+        );
+    }
+  };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <SafeAreaView style={styles.container}>
+      {appMode !== 'launcher' && (
+        <View style={styles.backButtonContainer}>
+          <Button title="< 메뉴로 돌아가기" onPress={() => setAppMode('launcher')} />
+        </View>
+      )}
+      <View style={styles.content}>{renderContent()}</View>
+    </SafeAreaView>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  content: {
+    flex: 1,
+  },
+  backButtonContainer: {
+    padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#ccc',
+  },
+  launcherContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 40,
+  },
+  buttonContainer: {
+    marginVertical: 10,
+    width: '80%',
   },
 });
 
